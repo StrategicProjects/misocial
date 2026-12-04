@@ -23,7 +23,9 @@ jobs:
         include:
           - {os: ubuntu-latest, r: release}
           - {os: ubuntu-latest, r: oldrel-1}
-          - {os: ubuntu-latest, r: "4.1"}
+          # ggplot2 >= 4.0 (a Suggests) depends on S7, which needs R >= 4.2:
+          # R 4.1 gets the last ggplot2 that installs there.
+          - {os: ubuntu-latest, r: "4.1", extra: "ggplot2@3.5.2"}
           - {os: windows-latest, r: release}
           - {os: macos-latest, r: release}
     env:
@@ -39,7 +41,9 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           working-directory: misocialr
-          extra-packages: any::rcmdcheck
+          extra-packages: |
+            any::rcmdcheck
+            ${{ matrix.extra }}
           needs: check
       - uses: r-lib/actions/check-r-package@v2
         with:
