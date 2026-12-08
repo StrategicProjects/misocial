@@ -9,6 +9,8 @@
   the service is unavailable and pointing to
   <https://www.gov.br/mds/pt-br/avisos>, instead of a JSON lexical
   error.
+- Requires R \>= 4.2 (was 4.1.0): `ggplot2` 4.x, used in the vignettes,
+  depends on `S7`, which needs R \>= 4.2.
 
 ## misocialr 0.4.0
 
